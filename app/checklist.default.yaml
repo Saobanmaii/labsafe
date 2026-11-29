@@ -102,6 +102,7 @@ detector:
   world_model: yolov8s-worldv2.pt         # YOLO-World: lớp từ vựng mở
   world_classes: [cardboard box]          # thêm lớp ngoài COCO tại đây, vd: jacket
   conf: 0.30
+  imgsz_small: 1280                       # ảnh/video nhỏ hơn 1280 px (vd. 854x480): phóng lên 1280 khi nhận diện để thấy bình, chai
   # Bỏ các khung "bottle"/"cup" của COCO nằm trên bình chữa cháy
   # (lỗi chính trong bài báo: bình đỏ bị nhận là chai -> báo nhầm C4)
   suppress_on_extinguisher:

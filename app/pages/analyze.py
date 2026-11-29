@@ -64,7 +64,7 @@ cam = None if cam == NO_ZONE else cam
 gem = vlm.available()
 mode = o2.radio("Chế độ chấm", list(MODES), format_func=MODES.get, horizontal=False,
                 disabled=not gem, help=None if gem else "Thêm GEMINI_API_KEY vào file .env để bật Gemini")
-with st.expander("Hiển thị & nhật ký", expanded=False):
+with st.expander("Hiển thị & nhật ký", key="an_opts"):
     t1, t2, t3, t4 = st.columns(4)
     show_zones = t1.toggle("Hiện vùng", True)
     show_all = t2.toggle("Hiện mọi đối tượng", True, help="Tắt: chỉ hiện vật làm bằng chứng")
@@ -95,7 +95,7 @@ if len(items) > 1:
         rows.append({"Ảnh": name, "Điểm": a.score["overall"],
                      **{r.id: {1: "❌", 0: "✅", None: "—"}[r.status] for r in a.results},
                      "Vi phạm": "; ".join(r.name for r in a.violations)})
-        with st.expander(f"{name} — điểm {a.score['overall']}, {len(a.violations)} vi phạm"):
+        with st.expander(f"{name} — điểm {a.score['overall']}, {len(a.violations)} vi phạm", key=f"an_multi_{k}"):
             st.image(to_rgb(ui.evidence_image(a, img, c, show_zones=show_zones, show_all=show_all, blur=blur)),
                      width="stretch")
         if auto_log:
@@ -157,7 +157,9 @@ with right:
         st.info(f"Ảnh có nhãn của 3 người chấm (đa số): hệ thống khớp **{agree}/{len(gold)}** tiêu chí.", icon="🧑‍⚖️")
     ui.criteria_cards(a, img, c, gold=gold, ncols=1)
 
-with st.expander(f"Chi tiết {len(a.dets)} đối tượng phát hiện"):
+# Tiêu đề khung cố định: Streamlit tự gập khung mỗi khi tiêu đề đổi chữ (vd. số đối tượng đổi theo ảnh)
+with st.expander("Chi tiết các đối tượng phát hiện", key="an_dets"):
+    st.caption(f"{len(a.dets)} đối tượng sau hậu xử lý")
     used = {i: [r.id for r in a.results if i in r.evidence] for i in range(len(a.dets))}
     src_name = {"coco": "YOLO11s COCO", "ext": "YOLO11n tự huấn luyện", "world": "YOLO-World"}
     st.dataframe(pd.DataFrame([{"Lớp": d["cls"], "Độ tin cậy": d["conf"], "Mô hình": src_name.get(d["src"], d["src"]),

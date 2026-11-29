@@ -107,7 +107,8 @@ def active_criteria(cfg: dict) -> list[dict]:
 def detector_key(cfg: dict) -> str:
     """Băm phần cấu hình ảnh hưởng tới kết quả phát hiện (để cache)."""
     d = copy.deepcopy(cfg["detector"])
-    for k in ("suppress_on_extinguisher", "custom_skip", "custom_conf"):  # hậu xử lý, không cần chạy lại YOLO
+    # hậu xử lý, hoặc chỉ ảnh hưởng ảnh nhỏ (imgsz_small) -> không cần chạy lại YOLO cho bộ 62 ảnh
+    for k in ("suppress_on_extinguisher", "custom_skip", "custom_conf", "imgsz_small"):
         d.pop(k, None)
     return hashlib.sha1(json.dumps(d, sort_keys=True).encode()).hexdigest()[:10]
 

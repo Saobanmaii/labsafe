@@ -38,6 +38,9 @@ class Detector:
         self.device = 0 if torch.cuda.is_available() else "cpu"
         self.device_name = torch.cuda.get_device_name(0) if self.device == 0 else "CPU"
         self.conf = float(det_cfg.get("conf", 0.30))
+        # Ảnh/video nhỏ (vd. 854x480 gửi qua Zalo): đọc ở kích thước lớn hơn để vật nhỏ (bình, chai) không bị mất.
+        # Ảnh lớn giữ 640 như cũ -> không đổi kết quả 62 ảnh đã chấm.
+        self.imgsz_small = int(det_cfg.get("imgsz_small") or 640)
 
         self.coco = YOLO(_resolve(det_cfg["coco_model"]))
         ext_path = _resolve(det_cfg.get("ext_model") or "")
@@ -65,7 +68,9 @@ class Detector:
         return list(self.coco.names.values())
 
     def _run(self, model, img, rename=None) -> list[dict]:
-        r = model.predict(img, conf=self.conf, device=self.device, verbose=False)[0]
+        # Khung video (≤ 1920 px) -> imgsz_small; ảnh chụp lớn (bộ 62 ảnh: 4000 px) giữ 640
+        sz = self.imgsz_small if max(img.shape[:2]) < 2000 else 640
+        r = model.predict(img, imgsz=sz, conf=self.conf, device=self.device, verbose=False)[0]
         out = []
         for xyxy, c, s in zip(r.boxes.xyxy.tolist(), r.boxes.cls.tolist(), r.boxes.conf.tolist()):
             name = r.names[int(c)]

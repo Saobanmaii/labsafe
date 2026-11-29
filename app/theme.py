@@ -99,6 +99,10 @@ section[data-testid="stSidebar"] hr {{ border-color: rgba(255,255,255,.25); }}
   box-shadow: 0 1px 2px rgba(16,24,40,.04);
 }}
 [data-testid="stExpander"] details {{ background: #fff; border-radius: 12px; border-color: #ECEEF1; }}
+/* cả dòng tiêu đề là chỗ bấm: tô nền khi rê chuột cho dễ thấy */
+[data-testid="stExpander"] summary {{ border-radius: 12px; cursor: pointer; }}
+[data-testid="stExpander"] summary:hover {{ background: #FDECEC; }}
+[data-testid="stExpander"] summary:hover p {{ color: {RED}; }}
 [data-testid="stImage"] img {{ border-radius: 12px; }}
 [data-testid="stTabs"] [data-baseweb="tab-list"] {{ gap: 1.2rem; }}
 [data-testid="stTabs"] button p {{ font-weight: 600; }}

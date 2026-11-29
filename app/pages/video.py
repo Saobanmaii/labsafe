@@ -70,7 +70,7 @@ start = st.button("▶ Bắt đầu giám sát", type="primary", disabled=source
 def show_timeline(timeline, title):
     tl = pd.DataFrame(timeline)
     if len(tl):
-        ui.section("{title}")
+        ui.section(title)
         long = tl.melt(id_vars=["t"], var_name="Tiêu chí", value_name="Vi phạm").dropna()
         long["Trạng thái"] = long["Vi phạm"].map({1: "Vi phạm", 0: "Đạt"})
         long["t2"] = long["t"] + every

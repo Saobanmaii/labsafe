@@ -22,7 +22,7 @@ left, right = st.columns([2, 3])
 with left:
     cams = list(Z.keys())
     cam = st.selectbox("Camera", cams, format_func=ui.camera_label, key="zone_cam")
-with right, st.expander("➕ Tạo camera mới"):
+with right, st.expander("➕ Tạo camera mới", key="zone_new"):
     name = st.text_input("Tên camera (chữ, số, gạch dưới)", placeholder="lab_dien_tu_goc1")
     how = st.radio("Ảnh nền", ["Tải ảnh lên", "Chụp từ webcam"], horizontal=True)
     shot = (st.file_uploader("Ảnh góc camera", type=["jpg", "jpeg", "png"]) if how == "Tải ảnh lên"
@@ -61,7 +61,8 @@ def _segmenter():
 
 
 # ---------------------------------------------------------------- tự đề xuất vùng
-with st.expander("🪄 Tự đề xuất vùng bằng phân đoạn ngữ nghĩa", expanded=not cz):
+# expanded cố định: nếu để expanded=not cz thì khung tự bật/gập mỗi lần đổi camera hoặc vẽ xong vùng đầu tiên
+with st.expander("🪄 Tự đề xuất vùng bằng phân đoạn ngữ nghĩa", key="zone_auto"):
     st.markdown(
         "Mô hình **SegFormer-B5** (học trên ADE20K, 150 loại cảnh trong nhà) gán nhãn **từng điểm ảnh** trên ảnh nền: "
         "phần **sàn** → đề xuất lối đi, phần **bàn** → đề xuất mặt bàn; mô hình bình nhóm tự huấn luyện → vị trí bình. "
@@ -94,6 +95,9 @@ with st.expander("🪄 Tự đề xuất vùng bằng phân đoạn ngữ nghĩa
             del st.session_state[prop_key]
             st.toast("Đã áp dụng. Hãy kiểm tra và sửa lại nếu cần.", icon="🪄")
             st.rerun()
+
+if not cz:
+    st.info("Camera này chưa có vùng nào: mở mục **🪄 Tự đề xuất vùng** ở trên, hoặc vẽ tay trên ảnh.")
 
 tool, canvas = st.columns([1, 3])
 with tool:

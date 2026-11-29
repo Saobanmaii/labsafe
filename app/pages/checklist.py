@@ -43,7 +43,9 @@ with tab1:
             continue
         y = copy.deepcopy(x)
         on = x.get("enabled", True)
-        with st.expander(f"{'🟢' if on else '⚪'} **{cid} · {x['name']}** — {RULE_TYPES[x['type']]}", expanded=False):
+        # trạng thái bật/tắt để ở icon (không nằm trong tiêu đề) -> lưu xong khung không tự gập lại
+        with st.expander(f"**{cid} · {x['name']}** — {RULE_TYPES[x['type']]}", icon="🟢" if on else "⚪",
+                         key=f"ckx_{cid}"):
             a, b, cc, d = st.columns([1, 3, 2, 2])
             y["enabled"] = a.toggle("Bật", on, key=K(cid, "on"))
             y["name"] = b.text_input("Tên tiêu chí", x["name"], key=K(cid, "name"))
